@@ -1,8 +1,8 @@
-from fonctions import ajouter, afficher, terminer, supprimer
+from fonctions import ajouter, afficher, terminer, supprimer, charger, sauvegarder
 
 
 def main():
-    taches = []
+    taches = charger()
     while True:
         print("\n1. Ajouter  2. Afficher  3. Terminer  4. Supprimer  0. Quitter")
         choix = input("Choix : ")
@@ -20,6 +20,7 @@ def main():
             if not (saisie.isdecimal() and supprimer(taches, int(saisie))):
                 print("Numéro invalide.")
         elif choix == "0":
+            sauvegarder(taches)
             break
         else:
             print("Choix invalide.")

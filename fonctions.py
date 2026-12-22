@@ -1,5 +1,24 @@
 """Fonctions de gestion des tâches."""
 
+import json
+import os
+
+FICHIER = "taches.json"
+
+
+def charger(chemin=FICHIER):
+    """Lit les tâches enregistrées."""
+    if not os.path.exists(chemin):
+        return []
+    with open(chemin, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def sauvegarder(taches, chemin=FICHIER):
+    """Enregistre les tâches dans un fichier JSON."""
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump(taches, f, ensure_ascii=False, indent=2)
+
 
 def ajouter(taches, titre):
     """Ajoute une tâche. Refuse un titre vide."""
