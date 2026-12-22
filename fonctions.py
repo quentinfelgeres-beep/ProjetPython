@@ -29,3 +29,11 @@ def terminer(taches, numero):
         return False
     taches[numero - 1]["faite"] = True
     return True
+
+
+def supprimer(taches, numero):
+    """Supprime une tâche."""
+    if not numero_valide(taches, numero):
+        return False
+    del taches[numero - 1]
+    return True

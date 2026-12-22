@@ -1,10 +1,10 @@
-from fonctions import ajouter, afficher, terminer
+from fonctions import ajouter, afficher, terminer, supprimer
 
 
 def main():
     taches = []
     while True:
-        print("\n1. Ajouter  2. Afficher  3. Terminer  0. Quitter")
+        print("\n1. Ajouter  2. Afficher  3. Terminer  4. Supprimer  0. Quitter")
         choix = input("Choix : ")
         if choix == "1":
             if not ajouter(taches, input("Titre : ")):
@@ -14,6 +14,10 @@ def main():
         elif choix == "3":
             saisie = input("Numéro : ")
             if not (saisie.isdecimal() and terminer(taches, int(saisie))):
+                print("Numéro invalide.")
+        elif choix == "4":
+            saisie = input("Numéro : ")
+            if not (saisie.isdecimal() and supprimer(taches, int(saisie))):
                 print("Numéro invalide.")
         elif choix == "0":
             break
